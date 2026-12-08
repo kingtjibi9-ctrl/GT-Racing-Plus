@@ -1,0 +1,25 @@
+
+# GT Racing Plus Development Plan
+
+## Phase 1: Setup
+- [x] Create repository structure
+- [x] Create inspection tool
+- [x] Create GitHub Actions workflow
+
+## Phase 2: Game analysis
+- [ ] Inspect original IPA
+- [ ] Identify game resources
+- [ ] Study vehicle data
+- [ ] Study texture formats
+- [ ] Investigate offline save data
+
+## Phase 3: Improvements
+- [ ] New graphics
+- [ ] New interface
+- [ ] New vehicles
+- [ ] New icon and branding
+
+## Phase 4: Testing
+- [ ] Test modified resources
+- [ ] Test offline gameplay
+- [ ] Investigate signing and installation
