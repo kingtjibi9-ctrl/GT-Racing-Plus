@@ -1,0 +1,50 @@
+
+import argparse
+import zipfile
+from pathlib import Path
+
+def inspect_archive(path):
+    print(f"\nInspecting: {path.name}")
+
+    try:
+        with zipfile.ZipFile(path) as archive:
+            entries = archive.infolist()
+
+            print("Files:", len(entries))
+            print("Total size:",
+                  sum(f.file_size for f in entries), "bytes")
+
+            print("\nImportant resources:")
+
+            for item in entries:
+                name = item.filename
+                base = Path(name).name.lower()
+
+                if base in {
+                    "info.plist",
+                    "assets.car",
+                    "dataconfig.txt",
+                    "gameoptions.json"
+                } or name.lower().endswith(".gla"):
+                    print(name, "-", item.file_size, "bytes")
+
+    except zipfile.BadZipFile:
+        print("Invalid ZIP archive")
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--input", default="input")
+    args = parser.parse_args()
+
+    folder = Path(args.input)
+
+    if not folder.exists():
+        print("Input folder does not exist.")
+        return
+
+    for file in folder.iterdir():
+        if file.suffix.lower() in [".ipa", ".zip"]:
+            inspect_archive(file)
+
+if __name__ == "__main__":
+    main()
